@@ -1,0 +1,80 @@
+<!doctype html>
+<article class="feature" role="listitem">
+<div class="icon" aria-hidden="true">3</div>
+<h3>Formulário acessível</h3>
+<p class="muted">Campos com rótulos, estados de foco e validação básica no navegador.</p>
+</article>
+</div>
+</div>
+</section>
+
+
+<section id="sobre" class="section">
+<div class="container about">
+<div>
+<h2>Sobre este modelo</h2>
+<p class="muted">Feito para ser simples de editar. Procure por textos e troque por suas informações. Você pode duplicar seções, alterar cores nas variáveis do <code>:root</code> e reorganizar o layout facilmente.</p>
+<ul>
+<li>Sem frameworks. Apenas HTML + CSS (+ um pouco de JS).</li>
+<li>Compatível com navegadores modernos.</li>
+<li>Fácil de personalizar para portfólios, landing pages e projetos.</li>
+</ul>
+</div>
+<div class="illustration" aria-hidden="true"></div>
+</div>
+</section>
+
+
+<section id="contato" class="section">
+<div class="container">
+<h2>Fale comigo</h2>
+<p class="note">Exemplo de formulário. Para envio real, conecte a um backend ou serviço de formulários.</p>
+<form onsubmit="event.preventDefault(); alert('Formulário enviado! (exemplo)');">
+<div>
+<label for="nome">Nome</label>
+<input class="input" id="nome" name="nome" type="text" placeholder="Seu nome" required />
+</div>
+<div>
+<label for="email">E-mail</label>
+<input class="input" id="email" name="email" type="email" placeholder="voce@exemplo.com" required />
+</div>
+<div>
+<label for="mensagem">Mensagem</label>
+<textarea id="mensagem" name="mensagem" placeholder="Como posso ajudar?"></textarea>
+</div>
+<button class="btn" type="submit">Enviar</button>
+</form>
+</div>
+</section>
+</main>
+
+
+<footer>
+<div class="container footer-grid">
+<p>© <span id="ano"></span> Minha Página. Todos os direitos reservados.</p>
+<p>Feito com ♥ em HTML + CSS</p>
+</div>
+</footer>
+
+
+<script>
+// Ano atual no rodapé
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+
+// Menu móvel
+const btn = document.getElementById('menuBtn');
+const links = document.getElementById('menuLinks');
+btn?.addEventListener('click', () => {
+const open = links.classList.toggle('open');
+btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+
+// Melhor foco ao saltar por âncoras
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+a.addEventListener('click', () => links.classList.remove('open'));
+});
+</script>
+</body>
+</html>
